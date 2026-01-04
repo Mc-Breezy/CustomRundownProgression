@@ -37,11 +37,9 @@ namespace NewUpdatedRundownProgression.Patches
     [HarmonyPatch(typeof(CM_PageRundown_New), nameof(CM_PageRundown_New.UpdateTierIconsWithProgression))] 
     internal class PageRundown_UpdateProgress
     {
-        public static CM_PageRundown_New RundownPage => GuiManager.MainMenuLayer.PageRundownNew;
+        private static int s_count = 0; //Prevents the mutliple runs from each tier call. No null ref call :) (may still have a use case if issues arise with the hack)
 
-        private static int s_count = 0; //Prevents the mutliple runs from each tier call. No null ref call :)
-
-        public static void Postfix(CM_PageRundown_New __instance) 
+        public static bool Prefix(CM_PageRundown_New __instance) 
         {
             /*
             if (++s_count % 5 != 0)
@@ -52,7 +50,7 @@ namespace NewUpdatedRundownProgression.Patches
             if (!__instance || GameStateManager.CurrentStateName == eGameStateName.Startup)
             {
                 Logger.Error("Not a good state or is null");
-                return;
+                return true; //
             }
 
             RundownDataBlock rundownData = __instance.m_currentRundownData;
@@ -60,7 +58,7 @@ namespace NewUpdatedRundownProgression.Patches
             if (clearFile == null || clearFile.ClearData == null)
             {
                 Logger.Error("All clears for rundown returned null");
-                return;
+                return true; ; //
             }
 
             Utility.SetSectorSummary(__instance, clearFile.AllClearsInRundown);
@@ -97,6 +95,7 @@ namespace NewUpdatedRundownProgression.Patches
                 EditIcon(icon, rundownData, customProgression, clearFile);
 
             Logger.Debug("Updating tier data");
+            return false; //
         }
 
         private static void EditIcon(CM_ExpeditionIcon_New icon, RundownDataBlock block, CustomProgression progression, NewClearsFile clearFile) 

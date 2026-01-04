@@ -25,6 +25,9 @@ namespace NewUpdatedRundownProgression.ConfigFiles
 
         public bool CheckTierRequirement(RundownTierProgressionData tierData)
         {
+            if (tierData == null)
+                return false;
+
             if (HighClears < tierData.MainSectors)
                 return false;
             if (SecondaryClears < tierData.SecondarySectors)

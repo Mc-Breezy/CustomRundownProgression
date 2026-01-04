@@ -5,7 +5,7 @@
     <!--
 		Use the following property to set your preferred r2modman profile
 		-->
-    <Profile>FiveNightsAtGTFO</Profile>
+    <Profile>Recovery</Profile>
 
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

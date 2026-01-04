@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using GTFO.API;
 using GTFO.API.JSON.Converters;
 using HarmonyLib;
 using System.Text.Json;
@@ -8,12 +9,12 @@ using System.Text.Json;
 
 namespace NewUpdatedRundownProgression.PluginInfo
 {
-    [BepInPlugin("com.Breeze.UpdatedExtraSettings", "UpdatedExtraSettings", "0.0.2")]
-    [BepInDependency("GTFO.InjectLib", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInPlugin("com.Breeze.CustomRundownProgression", "CustomRundownProgression", "0.0.2")]
+    [BepInDependency("GTFO.InjectLib", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInProcess("GTFO.exe")]
     internal class EntryPoint : BasePlugin
     {
-        const string GUID = "UpdatedExtraSettings";
+        const string GUID = "CustomRundownProgression";
         private Harmony _harmony;
         public static readonly JsonSerializerOptions SerializerOptions = new() 
         {
@@ -25,9 +26,7 @@ namespace NewUpdatedRundownProgression.PluginInfo
             Converters = 
             {
                 new Vector3Converter(),
-                new LocalizedTextConverter(),
-                new Vector2Converter(),
-                new ColorConverter()
+                new LocalizedTextConverter()
             }
         };
         public override void Load()
@@ -36,6 +35,7 @@ namespace NewUpdatedRundownProgression.PluginInfo
             _harmony = new Harmony(GUID);
             _harmony.PatchAll();
             RundownProgressionFileSetup.Load();
+            LevelAPI.OnEnterLevel += OnLevelEnter.EnterLevel;
         }
     }
 }

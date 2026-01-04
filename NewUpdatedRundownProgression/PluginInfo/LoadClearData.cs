@@ -1,5 +1,4 @@
 ﻿using GameData;
-using Il2CppSystem.Linq.Expressions;
 using NewUpdatedRundownProgression.ConfigFiles;
 using NewUpdatedRundownProgression.ConfigFiles.Progression;
 using System.Text.Json;
@@ -18,9 +17,6 @@ namespace NewUpdatedRundownProgression.PluginInfo
 
         public static string? GetClearPath(uint rundownID) 
             => CheckRundownEntry(rundownID) ? s_allRundownInformation[rundownID].RundownClearPath : null;
-
-        public static RundownDataBlock? GetRundownDataBlockAtPath(string path)
-            => JsonSerializer.Deserialize<RundownDataBlock>(path, EntryPoint.SerializerOptions);
 
         private static bool CheckRundownEntry(uint valueToCheck) 
             => s_allRundownInformation.Count > 0 && s_allRundownInformation.ContainsKey(valueToCheck);
